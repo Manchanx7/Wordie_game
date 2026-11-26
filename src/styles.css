@@ -1,0 +1,85 @@
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #222522;
+  background: #f8f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --green: #658d67;
+  --yellow: #d6a842;
+  --gray: #767b77;
+  --ink: #222522;
+  --muted: #888d87;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { font: inherit; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 0 20px 18px; }
+.topbar { width: min(100%, 510px); height: 70px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; border-bottom: 1px solid #e6e7e2; }
+.icon-button { border: 0; background: transparent; color: #464b46; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; }
+.icon-button:hover { background: #eeefeb; }
+.icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.brand { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.brand-mark { display: grid; place-items: center; background: var(--green); color: white; width: 25px; height: 25px; border-radius: 6px; font-size: 14px; font-weight: 800; }
+.brand h1 { margin: 0; font-family: Georgia, serif; font-size: 24px; letter-spacing: 4px; font-weight: 700; }
+.game { width: min(100%, 510px); display: flex; flex-direction: column; align-items: center; flex: 1; }
+.game-heading { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 21px 2px 13px; }
+.game-heading p { color: #7c827c; font-size: 9px; letter-spacing: 1.65px; font-weight: 800; margin: 0; }
+.game-heading span { color: #979b95; font-size: 11px; letter-spacing: .1px; }
+.board { display: grid; gap: 7px; width: max-content; padding: 4px 0 0; }
+.board [role=row] { display: block; }
+.row { display: grid; grid-template-columns: repeat(5, 56px); gap: 7px; }
+.tile { width: 56px; height: 56px; border: 1.5px solid #d5d8d2; border-radius: 8px; display: grid; place-items: center; font-size: 25px; font-weight: 750; color: #262a26; background: transparent; text-transform: uppercase; transition: background .18s ease, border .18s ease, transform .12s ease; }
+.tile.filled { border-color: #899087; animation: pop .11s ease; }
+.tile.correct, .key.correct, .example-tile.correct { background: var(--green); border-color: var(--green); color: white; }
+.tile.present, .key.present, .example-tile.present { background: var(--yellow); border-color: var(--yellow); color: white; }
+.tile.absent, .key.absent, .example-tile.absent { background: #858a85; border-color: #858a85; color: white; }
+@keyframes pop { 50% { transform: scale(1.06); } }
+.status-line { height: 25px; margin: 6px 0 2px; color: #8b908a; font-size: 11px; letter-spacing: .25px; }
+.keyboard { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; margin-top: auto; padding-top: 17px; }
+.key-row { display: flex; justify-content: center; gap: 5px; width: 100%; }
+.key { height: 51px; flex: 1; max-width: 43px; min-width: 0; border: 0; border-radius: 6px; background: #e6e8e2; color: #303530; font-size: 14px; font-weight: 700; cursor: pointer; transition: filter .15s ease, transform .1s ease; }
+.key:hover:not(:disabled) { filter: brightness(.95); }
+.key:active:not(:disabled) { transform: translateY(1px); }
+.key.wide-key { max-width: 65px; font-size: 10px; letter-spacing: .3px; }
+.key.backspace-key { font-size: 22px; }
+.key:disabled { cursor: default; }
+.footer-note { padding-top: 19px; color: #a1a59f; font-size: 10px; letter-spacing: .2px; }
+.footer-note span { color: var(--green); padding-left: 3px; }
+.toast { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 4; background: #272a27; color: white; border-radius: 5px; padding: 12px 17px; font-size: 13px; font-weight: 650; box-shadow: 0 5px 18px #0002; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: #151a16a8; padding: 20px; }
+.modal { position: relative; width: min(100%, 405px); padding: 32px 34px 30px; background: #fbfbf8; border-radius: 14px; box-shadow: 0 20px 70px #0003; }
+.modal-close { position: absolute; top: 12px; right: 15px; width: 30px; height: 30px; border: 0; background: none; color: #70766e; font-size: 27px; cursor: pointer; }
+.modal-eyebrow { color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: 1.7px; }
+.modal h2 { margin: 7px 0 15px; font-family: Georgia, serif; font-size: 29px; font-weight: 500; }
+.modal p { color: #666d66; font-size: 13px; line-height: 1.65; margin: 0 0 19px; }
+.example-row { display: flex; align-items: center; gap: 12px; padding: 7px 0; color: #505650; font-size: 12px; }
+.example-tile { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid transparent; border-radius: 5px; display: grid; place-items: center; color: white; font-size: 17px; font-weight: 750; }
+.modal p.modal-small { margin: 17px 0 21px; font-size: 12px; }
+.primary-button { min-height: 43px; border: 0; border-radius: 6px; padding: 0 22px; color: #fff; background: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1px; cursor: pointer; }
+.primary-button:hover { background: #547a56; }
+.answer-label { margin-top: 22px; color: #91968f; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
+.answer-word { margin: 6px 0 18px; color: var(--green); font-family: Georgia, serif; font-size: 37px; font-weight: 700; letter-spacing: 7px; }
+@media (max-width: 420px) {
+  .app-shell { padding-inline: 12px; }
+  .topbar { height: 64px; }
+  .row { grid-template-columns: repeat(5, min(16vw, 52px)); gap: 6px; }
+  .tile { width: min(16vw, 52px); height: min(16vw, 52px); border-radius: 7px; font-size: 23px; }
+  .keyboard { gap: 7px; padding-top: 12px; }
+  .key-row { gap: 3px; }
+  .key { height: 48px; font-size: 12px; }
+  .key.wide-key { max-width: 53px; font-size: 9px; }
+  .modal { padding: 28px 24px 25px; }
+}
+@media (max-height: 720px) {
+  .topbar { height: 58px; flex-shrink: 0; }
+  .game-heading { padding-top: 12px; padding-bottom: 8px; }
+  .board { gap: 5px; }
+  .row { grid-template-columns: repeat(5, 48px); gap: 5px; }
+  .tile { width: 48px; height: 48px; font-size: 22px; }
+  .status-line { height: 20px; margin: 3px 0 0; }
+  .keyboard { gap: 6px; padding-top: 7px; }
+  .key { height: 43px; }
+  .footer-note { padding-top: 9px; }
+}
+
